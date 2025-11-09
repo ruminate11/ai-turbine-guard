@@ -251,46 +251,154 @@
     border: 1px solid #e5e7eb;
   }
 
-  /* ================= RESPONSIVE ================= */
-  @media (max-width: 900px) {
-    .navbar {
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 20px 30px;
-      gap: 15px;
-    }
-    .nav-links {
-      flex-direction: column;
-      gap: 15px;
-      width: 100%;
-    }
-    .nav-btns {
-      width: 100%;
-      justify-content: flex-start;
-    }
-    .hero-content {
-      padding: 40px 30px;
-    }
-    .hero-title {
-      font-size: clamp(32px, 8vw, 56px);
-    }
-    .hero-description {
-      font-size: 16px;
-    }
-    .cta-button {
-      padding: 12px 24px;
-      font-size: 15px;
-    }
-    .container {
-      flex-direction: column;
-      padding: 20px;
-    }
-    .section, .graph-section {
-      width: 100%;
-    }
-  }
-</style>
+  /* ================= FOOTER ================= */
+footer {
+  background-color: #000;
+  color: #fff;
+  padding: 60px 10%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 40px;
+}
 
+/* Left section */
+.footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 420px;
+  text-align: left;
+}
+
+/* Logo + Heading side by side */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo img {
+  height: 40px;
+  width: 40px;
+}
+
+.footer-logo h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.footer-left p {
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+  margin-top: 5px;
+}
+
+/* Right section (links) */
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  text-align: right;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #fff;
+}
+
+/* Bottom copyright */
+.footer-bottom {
+  background-color: #000;
+  text-align: center;
+  padding: 25px 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ================= RESPONSIVE (MOBILE) ================= */
+@media (max-width: 900px) {
+  /* Hide extra navbar items on mobile */
+  .nav-links {
+    display: none;
+  }
+  .nav-btns .btn-secondary {
+    display: none;
+  }
+  .nav-btns .btn-primary {
+    display: inline-block;
+  }
+
+  /* NAVBAR — keep tight at top */
+  .navbar {
+    padding: 40px 25px; /* less top padding */
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+  }
+
+  /* HERO SECTION — compact and left-aligned */
+  .hero {
+    min-height: 70vh; /* shorter hero on mobile */
+    padding-top: 0; /* remove top space so navbar touches top */
+    padding-bottom: 40px;
+    background-position: center top;
+  }
+
+  .hero-content {
+    text-align: left;
+    align-items: flex-start;
+    padding: 40px 25px;
+    max-width: 100%;
+    margin-top: 35px;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+    margin-bottom: 25px;
+    max-width: 90%;
+  }
+
+  .cta-button {
+    margin-left: 0;
+    padding: 13px 25px;
+  }
+
+  /* FOOTER */
+  footer {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+  .footer-left,
+  .footer-links {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+
+
+
+
+</style>
 </head>
 
 <body>
@@ -365,8 +473,29 @@
     </div>
   </section>
 
+  <!-- FOOTER SECTION -->
+  <footer>
+  <div class="footer-left">
+    <div class="footer-logo">
+      <img src="https://i.postimg.cc/QxG4yYfP/Group14.png" alt="AI Turbine Logo">
+      <h2>AI Turbine</h2>
+    </div>
+    <p>AI Turbine Guard ensures smarter, safer, and more efficient turbine operations through predictive intelligence and real-time analytics.</p>
+  </div>
+
+  <div class="footer-links">
+    <a href="#">Home</a>
+    <a href="#">Features</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  © 2025 AI Turbine Guard. All rights reserved.
+</div>
+
+
   <script>
-    // Flask logic helpers
     function showMode(mode){
       document.getElementById('manualForm').style.display = (mode==='manual')?'block':'none';
       document.getElementById('videoForm').style.display = (mode==='video')?'block':'none';
